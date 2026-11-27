@@ -1,26 +1,197 @@
 @import "tailwindcss";
 
+/*
+ * Sage & Coral design system.
+ * Calm, warm and plain-spoken: sage and cream grounds, ink text, one coral accent.
+ * Light theme only. No shadows, no gradients.
+ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  /* Colour */
+  --sage: #dce3e0; /* Page background. Cards that sit on cream sections. */
+  --cream: #f6f3ec; /* Alternating section background. Cards and form panels on sage. */
+  --ink: #2b2d2e; /* Headings and body text. Primary button fill. Dark section background. */
+  --ink-hover: #111213; /* Hover state for links and ink buttons. */
+  --ink-muted: #47504e; /* Secondary text on sage, cream and tan. Not for use on ink. */
+  --coral: #e8a990; /* The one accent: main call-to-action fill (ink text), prices on ink. Never text on a light ground. */
+  --tan: #e2c6a8; /* Photo placeholders, footer background, secondary text on ink. */
+  --line: #bfc9c5; /* Hairline dividers between FAQ rows. */
+  --line-strong: #8e9a97; /* Input borders, unselected day and time buttons. */
+  --line-on-ink: #7c8886; /* Card borders inside ink sections. */
+  --disabled: #cbd3d0; /* Disabled button fill, with ink-muted text. */
+
+  /* Borders are 1.5px everywhere. */
+  --border-width-rule: 1.5px;
 }
 
+/*
+ * Spacing uses Tailwind's default 4px scale, which the system's steps map onto:
+ * space-2 = 8px, space-3 = 12px, space-4 = 16px (form field gap), space-6 = 24px
+ * (page gutter, card gap), space-7 = 28px (card padding), space-12 = 48px (column
+ * gap), space-20 = 80px (section vertical padding). Touch targets: min-h-11 (44px).
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-sage: var(--sage);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-ink-hover: var(--ink-hover);
+  --color-ink-muted: var(--ink-muted);
+  --color-coral: var(--coral);
+  --color-tan: var(--tan);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-line-on-ink: var(--line-on-ink);
+  --color-disabled: var(--disabled);
+
+  --font-display: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-body: var(--font-nunito-sans), "Nunito Sans", system-ui, sans-serif;
+  --font-sans: var(--font-nunito-sans), "Nunito Sans", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme static {
+  --radius-field: 10px; /* Inputs. */
+  --radius-control: 12px; /* Day and time buttons, small panels. */
+  --radius-card: 20px; /* Cards. */
+  --radius-panel: 24px; /* Large panels and photos. */
+  --radius-pill: 999px; /* Buttons and tags. */
+  --radius-arch: 240px; /* Top corners of the hero photo. */
+
+  --container-content: 70rem; /* 1120px content width. */
+  --container-faq: 51.25rem; /* 820px FAQ column. */
+}
+
+@layer base {
+  body {
+    background: var(--sage);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Borders: 1.5px. Pair with border-line, border-line-strong or border-line-on-ink. */
+@utility border-rule {
+  border-width: var(--border-width-rule);
+}
+
+/*
+ * Type styles. One type-hero or type-page-title per page, then type-section-title
+ * for each section.
+ */
+@utility type-hero {
+  font-family: var(--font-display);
+  font-size: 3.75rem; /* 60px */
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+@utility type-page-title {
+  font-family: var(--font-display);
+  font-size: 3.5rem; /* 56px */
+  line-height: 1.05;
+  font-weight: 400;
+}
+
+@utility type-section-title {
+  font-family: var(--font-display);
+  font-size: 2.5rem; /* 40px */
+  line-height: 1.1;
+  font-weight: 400;
+}
+
+@utility type-card-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem; /* 24px */
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+@utility type-quote {
+  font-family: var(--font-display);
+  font-size: 1.3125rem; /* 21px */
+  line-height: 1.35;
+  font-weight: 400;
+}
+
+@utility type-lead {
+  font-family: var(--font-body);
+  font-size: 1.1875rem; /* 19px */
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+@utility type-body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+@utility type-small {
+  font-family: var(--font-body);
+  font-size: 0.9375rem; /* 15px */
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+@utility type-label {
+  font-family: var(--font-body);
+  font-size: 1rem; /* 16px */
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+/* Set in text-ink-muted on light grounds. */
+@utility type-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Text link: a 1.5px underline draws in from left to right on hover and focus. */
+@utility link-underline {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: var(--border-width-rule);
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms ease-out;
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      transition: none;
+    }
+  }
 }
